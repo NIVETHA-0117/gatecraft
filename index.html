@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateCraft Lite – Digital Logic Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">⎍</span> GateCraft <small>Lite</small></div>
+  <div class="group" role="group" aria-label="Simulation controls">
+    <button id="btnPlay" class="primary">▶ Play</button>
+    <button id="btnPause">❚❚ Pause</button>
+    <button id="btnStep">⏭ Step</button>
+    <label class="speed">Speed <input id="speed" type="range" min="1" max="20" value="4"> <output id="speedOut">4 t/s</output></label>
+  </div>
+  <div class="group status"><span id="status" class="pill">PAUSED</span><span class="pill">Tick <b id="tick">0</b></span></div>
+  <div class="group">
+    <button id="btnExport">⬇ Export</button>
+    <button id="btnImport">⬆ Import</button>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+    <button id="btnClear" class="danger">Clear</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" aria-label="Component library">
+    <h2>Components</h2>
+    <div id="library" class="lib"></div>
+    <h2>Presets</h2>
+    <button id="preSR" class="wide">SR-Latch (NOR)</button>
+    <button id="preHA" class="wide">Half Adder</button>
+    <p class="hint">Click a component to place it. Drag to move. Click an <b>output pin</b>, then an <b>input pin</b> to wire. Click a wire to delete it. Click a toggle to flip it. Select + <kbd>Del</kbd> removes a gate.</p>
+  </aside>
+  <main class="workspace" id="workspace">
+    <svg id="board" width="2400" height="1400" aria-label="Circuit workspace"></svg>
+  </main>
+  <aside class="inspector" aria-label="Inspector">
+    <h2>Properties</h2>
+    <div id="props" class="card"></div>
+    <h2>Signal inspector</h2>
+    <div id="signals" class="card"></div>
+  </aside>
+</div>
+<footer id="msg" class="msgbar" role="status">Ready.</footer>
+<script src="script.js"></script>
+</body>
+</html>
